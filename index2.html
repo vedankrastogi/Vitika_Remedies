@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Vitika Remedies — NatalCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --peach-100: #fff4f3;
+    --peach-200: #ffe6e4;
+    --peach-500: #ffb6b9;
+    --peach-600: #ff8a8f;
+    --gold: #ffd36b;
+    --maroon: #7a2537;
+    --glass: rgba(255,255,255,0.6);
+    --card-shadow: 0 12px 30px rgba(122,37,55,0.12);
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    color:#333;
+    background: linear-gradient(180deg, #fff7f6 0%, #fff1ef 100%);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- PRELOADER ---------- */
+  #preloader{
+    position:fixed;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(120deg, rgba(255,182,185,0.97), rgba(255,211,107,0.12));
+    z-index:9999;
+    transition:opacity .6s ease,visibility .6s ease;
+  }
+  .spinner{
+    width:92px;height:92px;border-radius:50%;
+    background:conic-gradient(var(--maroon), #ff8a8f 40%, var(--gold));
+    filter: drop-shadow(0 8px 20px rgba(122,37,55,0.18));
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    animation:spin 1.4s linear infinite;
+  }
+  .spinner::after{
+    content:"";width:56px;height:56px;border-radius:50%;
+    background:var(--peach-100);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #preloader.fade-out{opacity:0;visibility:hidden}
+
+  /* ---------- NAV / HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:900;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,182,185,0.15);
+  }
+  .nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .brand{display:flex;flex-direction:column;gap:0}
+  .brand h1{color:var(--maroon);font-size:20px;letter-spacing:0.3px}
+  .brand p{font-size:12px;color: #b33b4b;opacity:.85}
+  nav ul{list-style:none;display:flex;gap:18px;align-items:center}
+  nav a{color:var(--maroon);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:12px;transition:all .2s}
+  nav a:hover{background:linear-gradient(90deg,var(--peach-200), rgba(255,255,255,0));color:#7a2537;transform:translateY(-2px)}
+
+  /* Hamburger */
+  .menu-toggle {
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    width:32px;
+    height:32px;
+    cursor:pointer;
+    gap:5px;
+  }
+  .menu-toggle span {
+    display:block;
+    height:3px;
+    width:100%;
+    background:var(--maroon);
+    border-radius:2px;
+    transition:all .3s;
+  }
+  .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translateY(8px);}
+  .menu-toggle.active span:nth-child(2){opacity:0;}
+  .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translateY(-8px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1200px;margin:28px auto;padding:36px;border-radius:24px;
+    background: linear-gradient(135deg, rgba(255,246,241,0.9), rgba(255,238,233,0.9));
+    box-shadow: var(--card-shadow);
+    text-align:center;
+  }
+
+  .kicker{display:inline-block;background:linear-gradient(90deg,var(--gold),#ffe091);color:#5a2b30;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:14px}
+  .hero-title{font-size:44px;color:var(--maroon);line-height:1.02;margin-bottom:8px}
+  .hero-sub{font-size:20px;color:#61313a;margin-bottom:18px}
+  .hero-desc{color:#4c2f36;opacity:.95;font-size:15px;max-width:720px;margin:0 auto 22px;line-height:1.6}
+
+  .certifications{display:flex;gap:12px;justify-content:center;margin-top:18px;color:#5a2b30;font-weight:600;flex-wrap:wrap}
+  .certifications span{display:inline-block;padding:8px 14px;background:rgba(255,255,255,0.7);border-radius:10px}
+
+  /* ---------- SECTIONS ---------- */
+  .section{max-width:1200px;margin:42px auto;padding:26px;border-radius:18px}
+  .section .inner{background:var(--glass);padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.04)}
+  .section h2{color:var(--maroon);font-size:28px;margin-bottom:8px}
+  .section p.lead{color:#5a2b30;opacity:.95;margin-bottom:18px}
+
+  /* FEATURES GRID */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .feature-card{background:white;padding:18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.06);transition:transform .3s}
+  .feature-card:hover{transform:translateY(-8px)}
+  .feature-card .icon-box{width:56px;height:56px;margin:0 auto 12px;background:linear-gradient(135deg,var(--peach-200),rgba(255,211,107,0.3));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .feature-card h4{color:var(--peach-600);margin-bottom:8px}
+  .feature-card p{color:#4a2b32;font-size:14px}
+
+  /* NUTRITION PERCENTAGE SECTION */
+  .nutri-grid{display:flex;gap:18px;flex-wrap:wrap;align-items:stretch;justify-content:center;margin-top:22px}
+  .nutri-item{
+    background:linear-gradient(180deg,#fff,#fffaf8);padding:18px;border-radius:14px;min-width:220px;max-width:300px;box-shadow:0 12px 30px rgba(122,37,55,0.06);
+  }
+  .nutri-item .label{font-weight:700;color:var(--maroon);margin-bottom:8px}
+  .nutri-item .icon-box{width:48px;height:48px;background:linear-gradient(135deg,var(--peach-200),rgba(255,211,107,0.3));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .bar-wrap{background:#ffeef0;border-radius:12px;padding:6px}
+  .bar{height:14px;border-radius:10px;background:linear-gradient(90deg,var(--peach-600),var(--peach-500));width:0%;transition:width 1s cubic-bezier(.2,.9,.3,1)}
+  .nutri-value{font-weight:700;color:#5a2b30;margin-top:8px}
+
+  /* HOW TO USE */
+  .how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:22px}
+  .step-card{background:white;padding:24px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.06);text-align:center;transition:transform .3s}
+  .step-card:hover{transform:translateY(-6px)}
+  .step-icon{width:80px;height:80px;margin:0 auto 16px;background:linear-gradient(135deg,var(--peach-500),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(255,138,143,0.2)}
+  .step-num{position:absolute;top:-10px;right:-10px;width:32px;height:32px;background:var(--maroon);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+  .step-card h4{color:var(--maroon);margin-bottom:10px;font-size:18px}
+  .step-card p{color:#5a2b30;font-size:14px;line-height:1.5}
+
+  /* REFERENCES */
+  .refs{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
+  .ref-badge{background:linear-gradient(90deg,#fffaf0,#fff4e6);padding:10px 14px;border-radius:12px;font-weight:700;color:#6b2a30;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+  /* FOOTER */
+  footer{margin-top:38px;background:linear-gradient(90deg,#7a2537,#ff8a8f);color:white;padding:36px 20px;text-align:center;border-radius:14px;max-width:1200px;margin-left:auto;margin-right:auto}
+  footer p{opacity:.95}
+
+  /* SCROLL TOP */
+  #scrollTop{position:fixed;right:18px;bottom:20px;background:var(--gold);color:#6b2a30;border-radius:999px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(122,37,55,0.12);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+  #scrollTop.show{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE MEDIA QUERIES */
+  @media (max-width:1000px){
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .how-steps{grid-template-columns:repeat(2,1fr)}
+  }
+
+  @media (max-width:640px){
+    .menu-toggle{display:flex}
+    nav ul{
+      display:none;
+      flex-direction:column;
+      gap:10px;
+      background:white;
+      position:absolute;
+      top:60px;
+      right:20px;
+      padding:12px 18px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+    nav ul.show{display:flex;}
+    .hero-title{font-size:34px}
+    .hero-sub{font-size:18px}
+    .features-grid{grid-template-columns:1fr}
+    .how-steps{grid-template-columns:1fr}
+  }
+
+  @media (max-width:480px){
+    html, body{font-size:15px;line-height:1.4;padding:0;margin:0}
+    header{position:fixed;width:100%;left:0;top:0;z-index:1000;border-radius:0}
+    .hero{padding:24px 16px;margin-top:90px}
+    .hero-title{font-size:26px}
+    .hero-sub{font-size:16px}
+    .hero-desc{font-size:14px}
+    .section{padding:18px 12px;margin:28px 0}
+    .section h2{font-size:22px}
+    .section p.lead{font-size:14px}
+    footer{font-size:13px;padding:24px 14px;border-radius:0}
+    #scrollTop{width:42px;height:42px;font-size:18px;right:12px;bottom:14px}
+  }
+
+  .fade-in{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.25,1)}
+  .visible{opacity:1;transform:none}
+</style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader"><div class="spinner" aria-hidden="true"></div></div>
+
+  <!-- NAV -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <h1>Vitika Remedies</h1>
+        <p>Complete Care for Mother & Child</p>
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#nutrition">Nutrition</a></li>
+          <li><a href="#howto">How to Use</a></li>
+          <li><a href="#refs">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <span class="kicker">New • Dutch Chocolate</span>
+      <h2 class="hero-title">NatalCare — Premium Maternal Protein</h2>
+      <div class="hero-sub">Nourishment designed for modern mothers — clinically informed, lovingly crafted.</div>
+      <p class="hero-desc">NatalCare supplies essential protein, vitamins & DHA to support mother and baby's health during pregnancy and lactation. Gentle on stomach, delicious in taste — now shelved in a peach & gold wellness formula.</p>
+      <div class="certifications">
+        <span>ISO 22000</span>
+        <span>Good Manufacturing Process</span>
+        <span>FSSAI Licensed</span>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section id="nutrition" class="section">
+      <div class="inner fade-in">
+        <h2>Nutrition Breakdown</h2>
+        <p class="lead">Per serving composition — values are taken from the product label and highlighted as a quick reference.</p>
+        <div class="nutri-grid">
+          <div class="nutri-item"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div class="icon-box">🥛</div><div><div class="label">Protein</div><div style="font-size:14px;color:#6b2a30">High-quality whey & milk proteins</div></div></div><div class="bar-wrap"><div class="bar" style="width:21%"></div></div><div class="nutri-value">21%</div></div>
+          <div class="nutri-item"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div class="icon-box">🥑</div><div><div class="label">Fat</div><div style="font-size:14px;color:#6b2a30">Healthy fats for energy & absorption</div></div></div><div class="bar-wrap"><div class="bar" style="width:30%"></div></div><div class="nutri-value">30%</div></div>
+          <div class="nutri-item"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div class="icon-box">🌾</div><div><div class="label">Carbohydrate</div><div style="font-size:14px;color:#6b2a30">Energy-providing carbohydrates</div></div></div><div class="bar-wrap"><div class="bar" style="width:49%"></div></div><div class="nutri-value">49%</div></div>
+          <div class="nutri-item"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div class="icon-box">💊</div><div><div class="label">Vitamins & Minerals</div><div style="font-size:14px;color:#6b2a30">Folic acid, DHA, Vitamins & minerals</div></div></div><div class="bar-wrap"><div class="bar" style="width:25%"></div></div><div class="nutri-value">~25%</div></div>
+        </div>
+        <div class="features-grid" style="margin-top:28px">
+          <div class="feature-card"><div class="icon-box">💪</div><h4>High Protein</h4><p>20g protein per serving to support tissue growth & recovery.</p></div>
+          <div class="feature-card"><div class="icon-box">✨</div><h4>Complete Vitamins</h4><p>23 essential vitamins & minerals, including iron and calcium.</p></div>
+          <div class="feature-card"><div class="icon-box">🧠</div><h4>DHA & Folic Acid</h4><p>Supports baby's brain development and neural health.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section id="howto" class="section">
+      <div class="inner fade-in">
+        <h2>How to Use</h2>
+        <p class="lead">Simple, safe, and delicious. Follow these steps for best results.</p>
+        <div class="how-steps">
+          <div class="step-card"><div style="position:relative;display:inline-block"><div class="step-icon">🥛</div><div class="step-num">1</div></div><h4>Warm Milk</h4><p>Pour 200ml of lukewarm milk into a glass for better taste and mixability.</p></div>
+          <div class="step-card"><div style="position:relative;display:inline-block"><div class="step-icon">🥄</div><div class="step-num">2</div></div><h4>Measure Powder</h4><p>Add 2 level scoops (≈30g) of NatalCare powder. Adjust for taste or caloric needs.</p></div>
+          <div class="step-card"><div style="position:relative;display:inline-block"><div class="step-icon">🌪️</div><div class="step-num">3</div></div><h4>Stir Well</h4><p>Stir briskly for 20–30 seconds until smooth and fully dissolved.</p></div>
+          <div class="step-card"><div style="position:relative;display:inline-block"><div class="step-icon">☕</div><div class="step-num">4</div></div><h4>Enjoy Fresh</h4><p>Drink immediately for best texture and flavor. Add sugar if desired.</p></div>
+        </div>
+        <div style="margin-top:24px;padding:18px;background:rgba(255,182,185,0.1);border-radius:12px;color:#5a2b30;text-align:center">
+          <strong>💡 Important Note:</strong> Consult your doctor if diabetic or on restricted diets. Best before 18 months from manufacture.
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="refs" class="section">
+      <div class="inner fade-in">
+        <h2>Certifications & References</h2>
+        <p class="lead">Manufactured in ISO 22000:2018 and GMP certified facilities. FSSAI licensed.</p>
+        <div class="refs">
+          <div class="ref-badge">ISO 22000:2018</div>
+          <div class="ref-badge">GMP Certified Facilities</div>
+          <div class="ref-badge">FSSAI Licensed</div>
+          <div class="ref-badge">Clinically Reviewed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section">
+      <div class="inner fade-in" style="text-align:center">
+        <h2>Get in Touch</h2>
+        <p class="lead">Have questions? We're here to help with your nutritional journey.</p>
+        <div style="margin-top:20px;color:#6b2a30;font-weight:600">
+          <div style="margin-bottom:10px">📧 Email: rastogivedank@gmail.com</div>
+          <div>📞 Phone: +91 98894 05740</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Vitika Remedies — Made with care in India • Best before 18 months from manufacture</p>
+  </footer>
+
+  <!-- SCROLL TOP -->
+  <div id="scrollTop" title="Back to top">↑</div>
+
+<script>
+  // Preloader
+  window.addEventListener('load', ()=> {
+    document.getElementById('preloader').classList.add('fade-out');
+    setTimeout(()=> {
+      document.querySelectorAll('.bar').forEach(el=>{
+        const w = el.style.width || '50%';
+        el.style.width = w;
+      });
+    }, 250);
+  });
+
+  // Fade-in animation
+  const fadeItems = document.querySelectorAll('.fade-in, .feature-card, .step-card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold:0.15});
+  fadeItems.forEach(i=> io.observe(i));
+
+  // Scroll top button
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', ()=> {
+    if(window.scrollY > 420) st.classList.add('show'); else st.classList.remove('show');
+  });
+  st.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', ()=>{
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
